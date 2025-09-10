@@ -1,0 +1,298 @@
+/* Cell component styles with animations and interactions using design system */
+
+.cell {
+  /* Base styling */
+  width: 100%;
+  height: 100%;
+  min-height: 80px;
+  border: 2px solid var(--color-neutral-200);
+  background-color: var(--color-white);
+  cursor: pointer;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all var(--transition-normal);
+  border-radius: var(--radius-md);
+  
+  /* Remove default button styles */
+  outline: none;
+  padding: 0;
+}
+
+/* Empty cell hover effects */
+.cell--empty:hover {
+  background-color: var(--color-neutral-50);
+  border-color: var(--color-primary);
+  transform: scale(1.02);
+  box-shadow: var(--shadow-glow);
+}
+
+.cell--empty:active {
+  transform: scale(0.98);
+}
+
+/* Empty cell focus state */
+.cell--empty:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-bg);
+}
+
+/* Filled cell states */
+.cell--filled {
+  cursor: default;
+  background-color: var(--color-neutral-50);
+}
+
+.cell--x {
+  color: var(--color-player-x);
+}
+
+.cell--o {
+  color: var(--color-player-o);
+}
+
+/* Disabled state */
+.cell--disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.cell--disabled:hover {
+  transform: none;
+  box-shadow: none;
+  background-color: var(--color-white);
+  border-color: var(--color-neutral-200);
+}
+
+/* Winning cell highlighting with enhanced glow effect */
+.cell--winning {
+  background-color: var(--color-warning-bg);
+  border-color: var(--color-winning-glow);
+  animation: winningGlow 1.5s ease-in-out infinite alternate;
+  position: relative;
+  z-index: 2;
+}
+
+.cell--winning::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--color-warning), var(--color-warning-light), var(--color-warning));
+  border-radius: var(--radius-md);
+  z-index: -1;
+  animation: shimmer 2s linear infinite;
+}
+
+.cell--winning .cell__content {
+  animation: winningPulse 1s ease-in-out infinite alternate;
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Content animation */
+.cell__content {
+  display: block;
+  user-select: none;
+  position: relative;
+}
+
+.cell__content--x {
+  animation: cellPlacementX 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.cell__content--o {
+  animation: cellPlacementO 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Enhanced ripple effect for cell clicks */
+.cell {
+  position: relative;
+  overflow: hidden;
+}
+
+.cell::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cell:active::after {
+  width: 100px;
+  height: 100px;
+  opacity: 1;
+}
+
+.cell--filled::after {
+  display: none;
+}
+
+/* Hover preview for empty cells */
+.cell--empty::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  pointer-events: none;
+}
+
+.cell--empty:hover::after {
+  opacity: 0.3;
+}
+
+/* Player turn preview */
+.cell--empty.cell--player-turn:hover::after {
+  content: '×';
+  color: var(--color-player-x);
+}
+
+.cell--empty.cell--ai-turn:hover::after {
+  content: '○';
+  color: var(--color-player-o);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .cell {
+    min-height: 60px;
+    font-size: var(--font-size-2xl);
+    border-radius: var(--radius-sm);
+  }
+  
+  .cell--empty::after {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .cell {
+    min-height: 50px;
+    font-size: var(--font-size-xl);
+    border-radius: var(--radius-sm);
+    border-width: 1px;
+  }
+  
+  .cell--empty::after {
+    font-size: var(--font-size-xl);
+  }
+}
+
+/* Large screen optimizations */
+@media (min-width: 1024px) {
+  .cell {
+    min-height: 90px;
+    font-size: var(--font-size-4xl);
+  }
+  
+  .cell--empty::after {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+@media (min-width: 1280px) {
+  .cell {
+    min-height: 100px;
+    font-size: var(--font-size-5xl);
+  }
+  
+  .cell--empty::after {
+    font-size: var(--font-size-5xl);
+  }
+}
+
+/* Focus styles for accessibility */
+.cell:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .cell {
+    border-width: 3px;
+    border-color: var(--color-black);
+  }
+  
+  .cell--x {
+    color: var(--color-black);
+    background-color: var(--color-white);
+  }
+  
+  .cell--o {
+    color: var(--color-black);
+    background-color: var(--color-white);
+  }
+  
+  .cell--winning {
+    background-color: var(--color-warning);
+    color: var(--color-black);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .cell {
+    background-color: var(--color-neutral-700);
+    border-color: var(--color-neutral-500);
+  }
+  
+  .cell--filled {
+    background-color: var(--color-neutral-600);
+  }
+  
+  .cell--empty:hover {
+    background-color: var(--color-neutral-600);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .cell__content {
+    animation: none;
+    transition: none;
+  }
+  
+  .cell--empty:hover {
+    transform: none;
+  }
+  
+  .cell--winning {
+    animation: none;
+    box-shadow: var(--shadow-winning);
+  }
+}
+
+/* Print styles */
+@media print {
+  .cell {
+    border: 2px solid var(--color-black);
+    background-color: var(--color-white);
+    box-shadow: none;
+  }
+  
+  .cell--x,
+  .cell--o {
+    color: var(--color-black);
+  }
+}

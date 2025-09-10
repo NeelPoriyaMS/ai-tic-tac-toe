@@ -1,0 +1,299 @@
+/* GameControls component styles using design system */
+.game-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  align-items: center;
+  margin-top: var(--spacing-3xl);
+}
+
+.control-button {
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  min-width: 140px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-family-primary);
+}
+
+.control-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.control-button:hover::before {
+  left: 100%;
+}
+
+.new-game-button {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.new-game-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+}
+
+.new-game-button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+.reset-scores-button {
+  background: linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger-dark) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-danger);
+}
+
+.reset-scores-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+  background: linear-gradient(135deg, var(--color-danger-dark) 0%, var(--color-danger) 100%);
+}
+
+.reset-scores-button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+.confirmation-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-neutral-200);
+  box-shadow: var(--shadow-xl);
+  animation: dialogSlideIn var(--transition-normal) ease-out;
+}
+
+@keyframes dialogSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.confirmation-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-600);
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+  font-weight: var(--font-weight-medium);
+}
+
+.confirmation-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.confirmation-dialog .control-button {
+  min-width: 80px;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+}
+
+.confirm-button {
+  background: linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger-dark) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-danger);
+}
+
+.confirm-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.cancel-button {
+  background: linear-gradient(135deg, var(--color-neutral-500) 0%, var(--color-neutral-600) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-neutral-500);
+}
+
+.cancel-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Responsive design */
+@media (min-width: 768px) {
+  .game-controls {
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+  .confirmation-dialog {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .confirmation-text {
+    margin-bottom: 0;
+    margin-right: 1rem;
+  }
+}
+
+/* Focus styles for accessibility */
+.control-button:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.control-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.control-button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}/*
+ Responsive design */
+@media (min-width: 768px) {
+  .game-controls {
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+  .confirmation-dialog {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .confirmation-text {
+    margin-bottom: 0;
+    margin-right: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .game-controls {
+    gap: var(--spacing-md);
+  }
+  
+  .control-button {
+    min-width: 120px;
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Large screen optimizations */
+@media (min-width: 1024px) {
+  .control-button {
+    min-width: 160px;
+    padding: var(--spacing-lg) var(--spacing-2xl);
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Focus styles for accessibility */
+.control-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.control-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+
+.control-button:disabled:hover {
+  transform: none;
+  box-shadow: var(--shadow-md);
+}
+
+/* Button states */
+.control-button:active {
+  transform: translateY(1px);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .control-button {
+    border: 3px solid var(--color-black);
+  }
+  
+  .new-game-button {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+  
+  .reset-scores-button {
+    background: var(--color-danger);
+    color: var(--color-white);
+  }
+  
+  .confirmation-dialog {
+    background: var(--color-white);
+    border: 3px solid var(--color-black);
+  }
+  
+  .confirmation-text {
+    color: var(--color-black);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .confirmation-dialog {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: var(--color-neutral-600);
+  }
+  
+  .confirmation-text {
+    color: var(--color-neutral-300);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .control-button,
+  .confirmation-dialog {
+    animation: none;
+    transition: none;
+  }
+  
+  .control-button::before {
+    display: none;
+  }
+  
+  .control-button:hover {
+    transform: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .game-controls {
+    display: none;
+  }
+}

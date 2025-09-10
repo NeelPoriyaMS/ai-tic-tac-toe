@@ -1,0 +1,158 @@
+/* Board component styles with responsive CSS grid layout using design system */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-neutral-200);
+  position: relative;
+  transition: box-shadow var(--transition-normal);
+}
+
+.board:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.board__cell-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Board states */
+.board--game-over {
+  opacity: 0.95;
+}
+
+.board--thinking {
+  pointer-events: none;
+}
+
+/* Responsive design for different screen sizes */
+@media (max-width: 768px) {
+  .board {
+    max-width: 320px;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .board {
+    max-width: 280px;
+    gap: 2px;
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+  }
+}
+
+/* Large screen optimization */
+@media (min-width: 1024px) {
+  .board {
+    max-width: 450px;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+  }
+}
+
+@media (min-width: 1280px) {
+  .board {
+    max-width: 500px;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-2xl);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .board {
+    background-color: var(--color-white);
+    border: 3px solid var(--color-black);
+    box-shadow: none;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .board {
+    transition: none;
+  }
+  
+  .board:hover {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* Focus management for keyboard navigation */
+.board:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .board {
+    background-color: var(--color-neutral-800);
+    border-color: var(--color-neutral-600);
+  }
+}
+
+/* Print styles */
+@media print {
+  .board {
+    box-shadow: none;
+    border: 2px solid var(--color-black);
+    background-color: var(--color-white);
+  }
+}
+
+/* Enhanced board animations */
+.board {
+  animation: boardSlideIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Board state animations */
+.board--new-game {
+  animation: scaleIn 0.5s ease-out;
+}
+
+.board--game-won {
+  animation: celebrationBounce 0.8s ease-in-out;
+}
+
+.board--invalid-move {
+  animation: boardShake 0.5s ease-in-out;
+}
+
+/* Staggered cell entrance animation */
+.board .cell:nth-child(1) { animation-delay: 0.1s; }
+.board .cell:nth-child(2) { animation-delay: 0.15s; }
+.board .cell:nth-child(3) { animation-delay: 0.2s; }
+.board .cell:nth-child(4) { animation-delay: 0.25s; }
+.board .cell:nth-child(5) { animation-delay: 0.3s; }
+.board .cell:nth-child(6) { animation-delay: 0.35s; }
+.board .cell:nth-child(7) { animation-delay: 0.4s; }
+.board .cell:nth-child(8) { animation-delay: 0.45s; }
+.board .cell:nth-child(9) { animation-delay: 0.5s; }
+
+.board--staggered .cell {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+/* Disable animation for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .board {
+    animation: none;
+  }
+}

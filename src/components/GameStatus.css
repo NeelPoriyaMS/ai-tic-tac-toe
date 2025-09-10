@@ -1,0 +1,340 @@
+/* GameStatus component styles with animations and state-specific styling using design system */
+
+.game-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  margin: var(--spacing-lg) 0;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  transition: all var(--transition-normal);
+  min-height: 60px;
+  box-shadow: var(--shadow-md);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-status::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left var(--transition-slow);
+}
+
+.game-status:hover::before {
+  left: 100%;
+}
+
+.game-status__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+.game-status__message {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Player turn styling */
+.game-status--player-turn {
+  background-color: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary);
+}
+
+/* AI turn styling */
+.game-status--ai-turn {
+  background-color: var(--color-secondary-bg);
+  color: var(--color-secondary-dark);
+  border-color: var(--color-secondary);
+}
+
+/* AI thinking state with animation */
+.game-status--thinking {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-dark);
+  border-color: var(--color-warning);
+  animation: thinkingPulse 2s ease-in-out infinite;
+}
+
+@keyframes thinkingPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: var(--shadow-md);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+  }
+}
+
+/* Player win styling */
+.game-status--player-win {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-dark);
+  border-color: var(--color-success);
+  animation: celebrationBounce 0.8s ease-in-out;
+}
+
+@keyframes celebrationBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  10% {
+    transform: translateY(-5px) scale(1.02);
+  }
+  40% {
+    transform: translateY(-10px) scale(1.05);
+  }
+  60% {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+/* AI win styling */
+.game-status--ai-win {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-dark);
+  border-color: var(--color-danger);
+  animation: shakeAnimation 0.5s ease-in-out;
+}
+
+@keyframes shakeAnimation {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-2px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(2px);
+  }
+}
+
+/* Draw styling */
+.game-status--draw {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-600);
+  border-color: var(--color-neutral-400);
+}
+
+/* Enhanced loading spinner */
+.game-status__spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  border-radius: var(--radius-full);
+  animation: spin 1s linear infinite;
+  position: relative;
+}
+
+.spinner::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  opacity: 0.3;
+  animation: spin 2s linear infinite reverse;
+}
+
+/* AI thinking dots animation */
+.thinking-dots::after {
+  content: '...';
+  animation: dots 1.5s steps(4, end) infinite;
+  margin-left: var(--spacing-xs);
+}
+
+/* Pulsing brain icon for AI thinking */
+.ai-thinking-icon {
+  display: inline-block;
+  animation: thinkingPulse 1.5s ease-in-out infinite;
+  margin-right: var(--spacing-sm);
+}
+
+.ai-thinking-icon::before {
+  content: '🧠';
+  font-size: 1.2em;
+}
+
+/* Status icons */
+.game-status__icon {
+  font-size: var(--font-size-xl);
+  margin-right: var(--spacing-sm);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .game-status {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+    margin: var(--spacing-md) 0;
+    min-height: 50px;
+  }
+  
+  .game-status__content {
+    gap: var(--spacing-sm);
+  }
+  
+  .spinner {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .game-status__icon {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .game-status {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    margin: var(--spacing-sm) 0;
+    min-height: 44px;
+    border-radius: var(--radius-md);
+  }
+  
+  .spinner {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .game-status__icon {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Large screen optimizations */
+@media (min-width: 1024px) {
+  .game-status {
+    font-size: var(--font-size-xl);
+    padding: var(--spacing-xl) var(--spacing-2xl);
+    min-height: 70px;
+  }
+  
+  .spinner {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .game-status {
+    border-width: 3px;
+  }
+  
+  .game-status--player-turn {
+    background-color: var(--color-white);
+    color: var(--color-black);
+    border-color: var(--color-black);
+  }
+  
+  .game-status--ai-turn {
+    background-color: var(--color-white);
+    color: var(--color-black);
+    border-color: var(--color-black);
+  }
+  
+  .game-status--thinking {
+    background-color: var(--color-warning);
+    color: var(--color-black);
+    border-color: var(--color-black);
+  }
+  
+  .game-status--player-win {
+    background-color: var(--color-success);
+    color: var(--color-black);
+    border-color: var(--color-black);
+  }
+  
+  .game-status--ai-win {
+    background-color: var(--color-danger);
+    color: var(--color-white);
+    border-color: var(--color-black);
+  }
+  
+  .game-status--draw {
+    background-color: var(--color-neutral-300);
+    color: var(--color-black);
+    border-color: var(--color-black);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .game-status {
+    background-color: var(--color-neutral-700);
+    color: var(--color-neutral-100);
+    border-color: var(--color-neutral-500);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .game-status,
+  .game-status--thinking,
+  .game-status--player-win,
+  .game-status--ai-win,
+  .spinner {
+    animation: none;
+    transition: none;
+  }
+  
+  .game-status::before {
+    display: none;
+  }
+  
+  .game-status--thinking {
+    transform: none;
+  }
+}
+
+/* Focus styles for accessibility */
+.game-status:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .game-status {
+    box-shadow: none;
+    border: 2px solid var(--color-black);
+    background-color: var(--color-white) !important;
+    color: var(--color-black) !important;
+  }
+  
+  .game-status__spinner {
+    display: none;
+  }
+  
+  .game-status::before {
+    display: none;
+  }
+}

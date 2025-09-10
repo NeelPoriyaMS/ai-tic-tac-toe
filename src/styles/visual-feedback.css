@@ -1,0 +1,354 @@
+/* Visual Feedback System - Enhanced user interaction feedback */
+
+/* Hover Effects */
+.hover-lift {
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hover-glow {
+  transition: box-shadow var(--transition-normal);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+.hover-scale {
+  transition: transform var(--transition-normal);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-brightness {
+  transition: filter var(--transition-normal);
+}
+
+.hover-brightness:hover {
+  filter: brightness(1.1);
+}
+
+/* Click Feedback */
+.click-feedback {
+  position: relative;
+  overflow: hidden;
+}
+
+.click-feedback::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.click-feedback:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 1;
+}
+
+/* Loading States */
+.loading-shimmer {
+  background: linear-gradient(90deg, 
+    var(--color-neutral-200) 25%, 
+    var(--color-neutral-100) 50%, 
+    var(--color-neutral-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.loading-pulse {
+  animation: winningPulse 2s ease-in-out infinite;
+}
+
+.loading-dots {
+  position: relative;
+}
+
+.loading-dots::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dots 1.5s infinite;
+  box-shadow: 8px 0 0 currentColor, 16px 0 0 currentColor;
+}
+
+/* Success/Error States */
+.success-glow {
+  box-shadow: 0 0 20px var(--color-success);
+  border-color: var(--color-success);
+}
+
+.error-glow {
+  box-shadow: 0 0 20px var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.warning-glow {
+  box-shadow: 0 0 20px var(--color-warning);
+  border-color: var(--color-warning);
+}
+
+/* Disabled States */
+.disabled-state {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(0.3);
+}
+
+.disabled-state:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Focus States */
+.focus-ring {
+  transition: box-shadow var(--transition-fast);
+}
+
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-bg);
+}
+
+/* Interactive Highlights */
+.highlight-on-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.highlight-on-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.highlight-on-hover:hover::before {
+  left: 100%;
+}
+
+/* Micro-interactions */
+.micro-bounce {
+  animation: micro-bounce 0.3s ease-in-out;
+}
+
+@keyframes micro-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.micro-shake {
+  animation: micro-shake 0.5s ease-in-out;
+}
+
+@keyframes micro-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+.micro-flash {
+  animation: micro-flash 0.3s ease-in-out;
+}
+
+@keyframes micro-flash {
+  0%, 100% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: var(--color-primary-bg);
+  }
+}
+
+/* Status Indicators */
+.status-indicator {
+  position: relative;
+}
+
+.status-indicator::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--color-white);
+}
+
+.status-indicator--online::after {
+  background-color: var(--color-success);
+}
+
+.status-indicator--busy::after {
+  background-color: var(--color-warning);
+  animation: winningPulse 1s ease-in-out infinite;
+}
+
+.status-indicator--offline::after {
+  background-color: var(--color-neutral-400);
+}
+
+/* Progress Indicators */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-neutral-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  border-radius: var(--radius-full);
+  transition: width var(--transition-normal);
+  position: relative;
+}
+
+.progress-bar__fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+/* Tooltip-like feedback */
+.feedback-tooltip {
+  position: relative;
+}
+
+.feedback-tooltip::after {
+  content: attr(data-feedback);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-neutral-800);
+  color: var(--color-white);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+  z-index: var(--z-tooltip);
+}
+
+.feedback-tooltip:hover::after {
+  opacity: 1;
+}
+
+/* Game-specific feedback */
+.player-turn-indicator {
+  position: relative;
+}
+
+.player-turn-indicator::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: winningPulse 1s ease-in-out infinite;
+}
+
+.ai-turn-indicator::before {
+  background: var(--color-secondary);
+}
+
+/* Celebration effects */
+.celebration-confetti {
+  position: relative;
+  overflow: hidden;
+}
+
+.celebration-confetti::after {
+  content: '🎉';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  animation: confetti-fall 2s ease-in-out;
+  opacity: 0;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-20px) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(100px) rotate(360deg);
+  }
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift:hover,
+  .hover-scale:hover,
+  .micro-bounce,
+  .micro-shake,
+  .micro-flash,
+  .status-indicator--busy::after,
+  .progress-bar__fill::after,
+  .player-turn-indicator::before,
+  .celebration-confetti::after {
+    animation: none;
+    transform: none;
+  }
+  
+  .loading-shimmer,
+  .loading-pulse,
+  .loading-dots::after {
+    animation: none;
+  }
+}
